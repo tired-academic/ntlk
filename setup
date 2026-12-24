@@ -44,13 +44,17 @@ rm -rf external
 rm -rf build
 rm -rf image
 
-mkdir -pv external
+mkdir -p external
 
 pushd external >/dev/null
 
-git clone https://github.com/Limine-Bootloader/Limine.git --branch v11.x-binary --depth 1 2>&1
-pushd Limine >/dev/null
-make -j1
-popd >/dev/null # limine
+echo " * Cloning Limine v11.x branch..."
+git clone --quiet https://github.com/Limine-Bootloader/Limine.git --branch v11.x-binary --depth 1 2>&1
 
+pushd Limine >/dev/null
+
+echo " * Building Limine 11.4.1..."
+make -j1 >/dev/null
+
+popd >/dev/null # limine
 popd >/dev/null # external

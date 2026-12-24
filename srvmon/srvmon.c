@@ -9,3 +9,7 @@
  *
  * Of course.
  */
+
+int main(void) {
+    
+}
