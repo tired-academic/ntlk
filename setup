@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
+
+set -euo pipefail
+
+echo " * NTLK Dev Environment Setup"
+echo " * This may take a couple of minutes..."
+sleep 0.1
+
+GIT=git
+HOST_GCC=gcc
+HOST_MAKE=make
+DONE_FLAG=.ready
+
+if command -v $GIT >/dev/null 2>&1; then
+    echo " * Found git."
+else
+    echo " * Git is missing, git is required for setup to continue." >&2
+    exit 1
+fi
+
+if command -v $HOST_GCC >/dev/null 2>&1; then
+    echo " * Found host gcc."
+else
+    echo " * host gcc iss missing, this is required for setup to continue." >&2
+    exit 1
+fi
+
+if command -v $HOST_MAKE >/dev/null 2>&1; then
+    echo " * Found host make."
+else
+    echo " * host make is missing, make is required to build NTLK." >&2
+    exit 1
+fi
+
+if [ -f $DONE_FLAG ]; then
+    echo " * The '.done' file exists. To force reset setup, remove the file." >&2
+    exit 1
+else
+    echo " * No '.done' file exists, continuing as normal."
+fi
+
+rm -rf external
+rm -rf build
+rm -rf image
+
+mkdir -pv external
+
+pushd external >/dev/null
+
+git clone https://github.com/Limine-Bootloader/Limine.git --branch v11.x-binary --depth 1 2>&1
+pushd Limine >/dev/null
+make -j1
+popd >/dev/null # limine
+
+popd >/dev/null # external

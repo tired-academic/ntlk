@@ -21,7 +21,10 @@ Despite all the NT inspiration, this is still going to be a fairly standard
 UNIX-adjacent kernel, so things like Windows DLLs, EXEs, drivers, or desktop
 are not expected to ever work in any capacity.
 
-CURRENT STATUS
+We use UNIX-adjacent rather than UNIX-like, as this project also deviates
+from the expectations of the UNIX and greater POSIX standards.
+
+CURRENT STATUS AS OF DECEMBER 2026
 
     Boots:          No
     Stability:      Unstable
